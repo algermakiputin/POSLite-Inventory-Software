@@ -3,6 +3,14 @@ if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 require_once(APPPATH."controllers/AppController.php");
 class BackupController extends AppController {
 
+	public function __construct() {
+		parent::__construct();
+
+		if (!$this->session->userdata('log_in') || $this->session->userdata('account_type') != "Admin") {
+			redirect(base_url('login'));
+		}
+	}
+
 	public function index() {
 		
 		$data['content'] = "backup/index";
